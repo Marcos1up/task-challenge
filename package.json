@@ -2,9 +2,10 @@
   "name": "tasks-api",
   "version": "1.0.0",
   "description": "",
-  "main": "src/server.js",
+  "main": "src/server.ts",
   "scripts": {
-    "dev": "ts-node src/server.ts",
+    "dev": "tsc --watch",
+    "start": "node dist/server.ts",
     "build": "tsc"
   },
   "keywords": [],

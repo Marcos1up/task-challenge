@@ -1,13 +1,8 @@
 import { Router } from "express";
-import {
-  getTasks,
-  createTask,
-  getTaskById,
-  updateTask,
-  deleteTask,
-} from "../controllers/task.controller";
+import { TaskController } from "../controllers/task.controller";
 
 const router = Router();
+const taskController = new TaskController();
 
 /**
  * @swagger
@@ -21,7 +16,7 @@ const router = Router();
  * /api/tasks:
  * get:
  * summary: Obtiene todas las tareas
- * tags: [Tareas]
+ * tags: [Task]
  * responses:
  * 200:
  * description: Lista de tareas
@@ -32,14 +27,14 @@ const router = Router();
  * items:
  * $ref: '#/components/schemas/Task'
  */
-router.get("/tasks", getTasks);
+router.get("/", taskController.findAll);
 
 /**
  * @swagger
  * /api/tasks/{id}:
  * get:
  * summary: Obtiene una tarea por su ID
- * tags: [Tareas]
+ * tags: [Task]
  * parameters:
  * - in: path
  * name: id
@@ -57,14 +52,14 @@ router.get("/tasks", getTasks);
  * 404:
  * description: Tarea no encontrada
  */
-router.get("/tasks/:id", getTaskById);
+router.get("/:id", taskController.findOne);
 
 /**
  * @swagger
  * /api/tasks:
  * post:
  * summary: Crea una nueva tarea
- * tags: [Tareas]
+ * tags: [Task]
  * requestBody:
  * required: true
  * content:
@@ -81,14 +76,14 @@ router.get("/tasks/:id", getTaskById);
  * 400:
  * description: Datos de entrada inválidos
  */
-router.post("/tasks", createTask);
+router.post("/", taskController.create);
 
 /**
  * @swagger
  * /api/tasks/{id}:
  * put:
  * summary: Actualiza una tarea existente
- * tags: [Tareas]
+ * tags: [Task]
  * parameters:
  * - in: path
  * name: id
@@ -112,14 +107,14 @@ router.post("/tasks", createTask);
  * 404:
  * description: Tarea no encontrada
  */
-router.put("/tasks/:id", updateTask);
+router.put("/:id", taskController.update);
 
 /**
  * @swagger
  * /api/tasks/{id}:
  * delete:
  * summary: Elimina una tarea
- * tags: [Tareas]
+ * tags: [Task]
  * parameters:
  * - in: path
  * name: id
@@ -133,6 +128,6 @@ router.put("/tasks/:id", updateTask);
  * 404:
  * description: Tarea no encontrada
  */
-router.delete("/tasks/:id", deleteTask);
+router.delete("/:id", taskController.deleteTask);
 
 export default router;

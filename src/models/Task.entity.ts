@@ -1,4 +1,4 @@
-import { Schema, model, Document } from "mongoose";
+import mongoose, { Schema, model, Document } from "mongoose";
 
 // interface para ts
 export interface ITask extends Document {
@@ -9,6 +9,10 @@ export interface ITask extends Document {
 
 const taskSchema = new Schema(
   {
+    id: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: true,
+    },
     title: {
       type: String,
       required: true,
@@ -30,4 +34,5 @@ const taskSchema = new Schema(
   }
 );
 
-export default model<ITask>("Task", taskSchema);
+const Task = model<ITask>("Task", taskSchema);
+export default Task;
