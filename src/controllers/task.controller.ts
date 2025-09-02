@@ -42,12 +42,20 @@ export class TaskController {
   }
 
   async update(req: Request, res: Response, next: NextFunction) {
-    const updated = await this.taskService.update(req.params.id, req.body);
-    res.json(updated);
+    try {
+      const updated = await this.taskService.update(req.params.id, req.body);
+      return res.status(201).json(updated);
+    } catch (error) {
+      next(error);
+    }
   }
 
   async deleteTask(req: Request, res: Response, next: NextFunction) {
-    await this.taskService.delete(req.params.id);
-    res.status(204).send();
+    try {
+      await this.taskService.delete(req.params.id);
+      return res.status(204).send();
+    } catch (error) {
+      next(error);
+    }
   }
 }
